@@ -1,0 +1,29 @@
+replicaCount: 2
+
+image:
+  repository: inventory-app
+  tag: v1
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 5000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+
+  limits:
+    cpu: 500m
+    memory: 256Mi
+
+probes:
+  readiness:
+    path: /health
+    initialDelaySeconds: 5
+
+  liveness:
+    path: /health
+    initialDelaySeconds: 10
