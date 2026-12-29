@@ -1,0 +1,8 @@
+replicaCount: 2
+
+image:
+  repository: inventory-app
+  tag: v1
+
+service:
+  type: ClusterIP
